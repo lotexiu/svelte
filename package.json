@@ -1,0 +1,69 @@
+{
+  "name": "@lotexiu/svelte",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lotexiu/svelte.git"
+  },
+  "homepage": "https://github.com/lotexiu/svelte#readme",
+  "bugs": {
+    "url": "https://github.com/lotexiu/svelte/issues"
+  },
+  "description": "Adaptador de Svelte 5 para @lotexiu/typescript: signals da lib como valores reativos do Svelte e anexos ({@attach}) para as partes dos controles headless, portal, foco preso, clique fora, flutuantes, arrastar e janelas.",
+  "keywords": [
+    "svelte",
+    "svelte5",
+    "attachments",
+    "signals",
+    "headless",
+    "lotexiu"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm clean && pnpm docs:check && vite build && tsc -p tsconfig.json --declarationMap false && tsx --tsconfig ../typescript/tsconfig.json ../typescript/src/.scripts/publish/declaration-extensions.ts && pnpm dist:prepare",
+    "clean": "rm -rf dist",
+    "check-types": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "docs:ast": "tsx --tsconfig ../typescript/tsconfig.json ../typescript/src/.scripts/doc/generate.ts",
+    "docs:check": "tsx --tsconfig ../typescript/tsconfig.json ../typescript/src/.scripts/doc/generate.ts --check",
+    "docs:strict": "tsx --tsconfig ../typescript/tsconfig.json ../typescript/src/.scripts/doc/generate.ts --check --require-docs",
+    "dist:prepare": "tsx --tsconfig ../typescript/tsconfig.json ../typescript/src/.scripts/publish/prepare.ts",
+    "release": "pnpm build && npm publish ./dist --access public"
+  },
+  "peerDependencies": {
+    "@lotexiu/dom": "^2.0.0",
+    "@lotexiu/typescript": "^3.0.0",
+    "svelte": ">=5.29.0"
+  },
+  "devDependencies": {
+    "@lotexiu/dom": "workspace:*",
+    "@lotexiu/typescript": "workspace:*",
+    "@lotexiu/typescript-config": "workspace:*",
+    "jsdom": "*",
+    "svelte": "^5.56.1",
+    "tsx": "^4.19.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.9"
+  }
+}
