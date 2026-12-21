@@ -29,6 +29,8 @@ Adaptador de Svelte 5 para [`@lotexiu/typescript`](../typescript): os signals da
 | `floating(popover, âncora)` | mantém o flutuante posicionado junto à âncora |
 | `drag(controle, opções?)`, `panZoom(visão)`, `windowFrame(janela)`, `virtualizer(linhas)` | gestos e rolagem virtual de `@lotexiu/dom` |
 
+Quando a leitura do `track` também usa estado do Svelte (uma prop, `$state`, outro `$derived`), crie-o dentro de `$derived`: `const valor = $derived(track(() => control.value()))`. A função roda uma vez na criação, então o `$derived` depende desse estado e troca de inscrição quando ele muda (por exemplo, ao trocar a prop `control`, ou ao mudar a aba ativa que a função lê).
+
 Estilize pelos atributos `data-*` das partes (`[data-state='on']`, `[data-highlighted]`), sem precisar trazer o estado para o template.
 
 O pacote é TypeScript puro, sem runas nem arquivos `.svelte`, e exige Svelte 5.29 ou mais novo (anexos). A referência completa, gerada do código, fica em [`docs/api`](docs/api/README.md).

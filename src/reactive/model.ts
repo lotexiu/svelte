@@ -21,14 +21,25 @@ function fromReactive<Value>(source: TReactive<Value>): TReactiveValue<Value> {
 	};
 }
 
+function registerSvelteDependencies(read: () => unknown): void {
+	read();
+}
+
 /**
  * Whatever `read` takes from `@lotexiu/typescript` signals — a headless control's `ratio()`, `parts.root()`, a theme token —
  * as a value Svelte follows. `read` runs again on every access; the dependencies it touches are tracked on their own.
+ * When `read` also reads Svelte state (a prop, `$state`, another `$derived`), create the track inside `$derived`: `read`
+ * runs once on creation, so the `$derived` depends on that state and makes a new track, subscribed to the new signals,
+ * when it changes.
  * @example
  * const ratio = track(() => slider.ratio())
  * // <div style:width="{ratio.current * 100}%" />
+ * @example
+ * let { control } = $props()
+ * const value = $derived(track(() => control.value()))
  */
 function track<Value>(read: () => Value): TReactiveValue<Value> {
+	registerSvelteDependencies(read);
 	const subscribe = createSubscriber((update) => {
 		const view = computed(read);
 		const unsubscribe = view.subscribe(update);
